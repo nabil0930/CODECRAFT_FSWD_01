@@ -1,0 +1,12 @@
+{% extends 'main.html' %}
+{% block content %}
+<center>
+<h1>Your Profile</h1>
+<br><hr><hr>
+<p>Welcome, {{ user.username }}!</p>
+<p>First Name: {{ user.first_name }}</p>
+<p>Last Name: {{ user.last_name }}</p>
+<p>Email: {{ user.email }}</p>
+<p>Thank you .</p>
+</center>
+{% endblock content %}

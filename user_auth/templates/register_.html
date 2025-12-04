@@ -1,0 +1,48 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<center>
+<h1>register here....</h1>
+<br><hr><hr>
+{% if status %}
+<h3>username already exist. try differernt name</h3>
+{% endif %}
+
+
+<div class="forms">
+    <form action="" method="post">
+        {% csrf_token %}
+
+        <label for="firstname">FIRST NAME : </label><br>
+        <input type="text" id="firstname" name="firstname" required><br><br>
+
+        <label for="lastname">LAST NAME : </label><br>
+        <input type="text" id="lastname" name="lastname" required><br><br>
+
+        <label for="email">EMAIL : </label><br>
+        <input type="email" id="email" name="email" required><br><br>
+
+        <label for="username">Username : </label><br>
+        <input type="text" id="username" name="username" required><br><br>
+
+        <label for="password">PASSWORD : </label><br>
+        <input type="password" id="password" name="password" required><br><br>
+
+         {% if notmatch %}
+        <h4><i>password doesn't match,try same password to verify.</i></h4>
+        {% endif %}
+
+        <label for="confirmpassword">CONFIRM PASSWORD : </label><br>
+        <input type="password" id="confirmpassword" name="confirmpassword" required><br><br>
+
+        {% if weak %}
+        <h4><i>Use min 8 characters,digit and special symbol</i></h4>
+        {% endif %}
+
+        <input type="submit">
+
+    </form>
+    <button><a href="{% url 'home' %}">Already have account?? Login here......</a></button>
+</div>
+</center>
+{% endblock content %}

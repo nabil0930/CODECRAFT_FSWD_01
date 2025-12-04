@@ -1,0 +1,31 @@
+{% extends 'main.html' %}
+
+{% block content %}
+<center>
+<h1>Login here⬇️</h1>
+<br><hr><hr>
+
+{% if status %}
+<h5>username and password is differernt.try with correct name and password</h5>
+{% endif %}
+
+
+<div class="forms">
+    <form action="" method="post">
+        {% csrf_token %}
+
+
+        <label for="username">Username : </label><br>
+        <input type="text" id="username" name="username" required><br><br>
+
+        <label for="password">PASSWORD : </label><br>
+        <input type="password" id="password" name="password" required><br><br>
+
+
+
+        <input type="submit">
+    </form>
+    <button><a href="{% url 'register_' %}">New user?? signup here....</a></button>
+</div>
+</center>
+{% endblock content %}
